@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YTM DGUR | Environment Artist</title>
+  <meta name="description" content="Environment artist portfolio">
+  <style>
+    :root {
+      --bg: #090a0c;
+      --panel: #111317;
+      --panel-2: #171a1f;
+      --line: rgba(255, 255, 255, .12);
+      --line-strong: rgba(255, 255, 255, .28);
+      --text: #f2f2ef;
+      --muted: #a8adb4;
+      --dim: #737982;
+      --accent: #d6b064;
+      --accent-2: #82b6c8;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(214, 176, 100, .05), transparent 320px),
+        radial-gradient(circle at 78% 8%, rgba(130, 182, 200, .12), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Pretendard", "Noto Sans KR", "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #15171a;
+    }
+
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: 100%;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 10, 12, .76);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      letter-spacing: 0;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .brand span:last-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      padding: 104px 22px 42px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(320px, 520px);
+      gap: 34px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 18px;
+      max-width: 820px;
+      font-size: clamp(44px, 8vw, 104px);
+      line-height: .92;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .hero-copy {
+      max-width: 690px;
+      margin-bottom: 30px;
+      color: #d5d7d9;
+      font-size: clamp(16px, 2vw, 20px);
+    }
+
+    .hero-actions,
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      min-height: 44px;
+      padding: 11px 16px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .button.primary {
+      border-color: rgba(214, 176, 100, .7);
+      background: var(--accent);
+      color: #16120a;
+    }
+
+    .hero-media {
+      min-height: 520px;
+      position: relative;
+      border: 1px solid var(--line);
+      overflow: hidden;
+      background: var(--panel);
+    }
+
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, .52));
+      pointer-events: none;
+    }
+
+    .media-caption {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 18px;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .section {
+      padding: 84px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+
+    .section-kicker {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 20px;
+      color: var(--dim);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+
+    .section-title {
+      margin-bottom: 24px;
+      font-size: clamp(30px, 5vw, 58px);
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 36px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, .025);
+    }
+
+    .stat {
+      min-height: 118px;
+      padding: 22px;
+      border-right: 1px solid var(--line);
+    }
+
+    .stat:last-child {
+      border-right: 0;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--accent);
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .bio {
+      color: #d6d8da;
+      font-size: 17px;
+    }
+
+    .skills {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: rgba(255, 255, 255, .03);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .project-card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      border-color: var(--line-strong);
+    }
+
+    .project-image {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+
+    .project-meta {
+      padding: 16px;
+    }
+
+    .project-meta small {
+      color: var(--accent-2);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .project-meta h3 {
+      margin: 6px 0 5px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .project-meta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .timeline {
+      border-top: 1px solid var(--line);
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .job-date {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .job h3 {
+      margin-bottom: 6px;
+      font-size: 22px;
+    }
+
+    .job p {
+      margin-bottom: 9px;
+      color: var(--muted);
+    }
+
+    .tools {
+      color: var(--dim);
+      font-size: 13px;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 22px;
+      align-items: end;
+    }
+
+    footer {
+      padding: 26px 22px;
+      color: var(--dim);
+      font-size: 12px;
+    }
+
+    footer .section-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      background: rgba(3, 4, 6, .96);
+      color: var(--text);
+    }
+
+    .lightbox.open {
+      display: grid;
+    }
+
+    body.lightbox-active {
+      overflow: hidden;
+    }
+
+    .lightbox-top {
+      min-height: 64px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(8, 9, 11, .86);
+    }
+
+    .lightbox-title {
+      min-width: 0;
+    }
+
+    .lightbox-title strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .lightbox-title span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .lightbox-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .icon-button {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .icon-button:hover {
+      border-color: rgba(255, 255, 255, .36);
+      background: rgba(255, 255, 255, .1);
+    }
+
+    #lightboxReset {
+      width: 56px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      min-height: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px 72px;
+    }
+
+    .lightbox-image {
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      background: transparent;
+      cursor: zoom-in;
+      user-select: none;
+      transition: transform .18s ease;
+    }
+
+    .lightbox-image.zoomed {
+      cursor: grab;
+      transition: none;
+    }
+
+    .lightbox-image.dragging {
+      cursor: grabbing;
+    }
+
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 64px;
+      border: 0;
+      background: rgba(0, 0, 0, .32);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .lightbox-nav:hover {
+      background: rgba(255, 255, 255, .1);
+    }
+
+    .lightbox-nav.prev {
+      left: 14px;
+    }
+
+    .lightbox-nav.next {
+      right: 14px;
+    }
+
+    .zoom-badge {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      background: rgba(0, 0, 0, .62);
+      color: var(--text);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+    }
+
+    .zoom-badge.visible {
+      opacity: 1;
+    }
+
+    .lightbox-thumbs {
+      min-height: 92px;
+      padding: 12px 18px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(8, 9, 11, .92);
+    }
+
+    .lightbox-thumb {
+      width: 104px;
+      height: 64px;
+      flex: 0 0 auto;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: #111317;
+      cursor: pointer;
+      opacity: .52;
+    }
+
+    .lightbox-thumb.active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .lightbox-thumb img {
+      object-fit: cover;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner,
+      .intro-grid,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-media {
+        min-height: 420px;
+      }
+
+      .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        font-size: 11px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 118px;
+      }
+
+      .hero-media {
+        min-height: 320px;
+      }
+
+      .stats,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stat {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .stat:last-child {
+        border-bottom: 0;
+      }
+
+      .job {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      footer .section-inner {
+        flex-direction: column;
+      }
+
+      .lightbox-top {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .lightbox-tools {
+        justify-content: space-between;
+      }
+
+      .lightbox-stage {
+        padding: 18px 46px;
+      }
+
+      .lightbox-nav {
+        width: 36px;
+        height: 54px;
+        font-size: 34px;
+      }
+
+      .lightbox-thumb {
+        width: 78px;
+        height: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="brand-mark">YG</span>
+        <span>YTM DGUR</span>
+      </a>
+      <div class="nav-links">
+        <a href="#works">Works</a>
+        <a href="#about">About</a>
+        <a href="#career">Career</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Portfolio intro">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">// Portfolio · Environment Artist</p>
+          <h1>Realistic Environment Art</h1>
+          <p class="hero-copy">
+            배경 모델링, 텍스처링, 씬 구성과 라이팅까지. 프로젝트의 분위기와 디테일을 밀도 있게 완성하는 환경 아티스트 포트폴리오입니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#works">View Works</a>
+            <a class="button" href="mailto:your-email@example.com">Email</a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img id="heroImage" src="images/REALISTIC_ENVIRONMENT(INDIVIDUAL)/‎2025‎01‎27_StoneTile/Tile_A_001.jpg" alt="Featured environment artwork">
+          <figcaption class="media-caption">
+            <span>Featured Work</span>
+            <span>Stone Tile Study</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="section-inner">
+        <p class="section-kicker">01 · All Portfolio</p>
+        <h2 class="section-title">Selected Works</h2>
+        <div class="project-grid" id="projectGrid" aria-label="Project gallery"></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-inner">
+        <p class="section-kicker">02 · About</p>
+        <h2 class="section-title">Artist Profile</h2>
+        <div class="intro-grid">
+          <div class="stats" aria-label="Profile highlights">
+            <div class="stat">
+              <strong>3D</strong>
+              <span>Environment</span>
+            </div>
+            <div class="stat">
+              <strong>PBR</strong>
+              <span>Texturing</span>
+            </div>
+            <div class="stat">
+              <strong>UE</strong>
+              <span>Engine</span>
+            </div>
+          </div>
+          <div>
+            <p class="bio">
+              여기에 자기소개를 넣어주세요. 작업의 핵심 방향, 사용하는 툴, 강점, 참여했던 프로젝트를 짧게 정리하면 좋습니다. 참고 사이트처럼 한국어와 영어 설명을 함께 넣어도 잘 어울립니다.
+            </p>
+            <p class="bio">
+              Replace this paragraph with your English profile. Introduce your visual direction, environment art pipeline, production strengths, and the kind of projects you want to show.
+            </p>
+            <div class="skills">
+              <span class="chip">World Building</span>
+              <span class="chip">Level Art</span>
+              <span class="chip">3D Modeling</span>
+              <span class="chip">PBR Texturing</span>
+              <span class="chip">Lighting</span>
+              <span class="chip">Look-dev</span>
+              <span class="chip">Optimization</span>
+              <span class="chip">Unreal Engine</span>
+              <span class="chip">Substance 3D</span>
+              <span class="chip">Photoshop</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="career">
+      <div class="section-inner">
+        <p class="section-kicker">03 · Professional</p>
+        <h2 class="section-title">Experience</h2>
+        <div class="timeline">
+          <article class="job">
+            <div class="job-date">PROJ_03 · 2025</div>
+            <div>
+              <h3>Stone Tile Environment Study</h3>
+              <p>Material study, modular tile creation, presentation lighting, and render polish.</p>
+              <div class="tools">Unreal Engine · 3ds Max · Substance 3D · Marmoset · Photoshop</div>
+            </div>
+          </article>
+          <article class="job">
+            <div class="job-date">PROJ_02 · 2024</div>
+            <div>
+              <h3>Personal Environment Work</h3>
+              <p>Asset modeling, mapping, texture authoring, set dressing, and mood development.</p>
+              <div class="tools">3D Modeling · UV · PBR · Lighting · Composition</div>
+            </div>
+          </article>
+          <article class="job">
+            <div class="job-date">PROJ_01 · 2023</div>
+            <div>
+              <h3>Portfolio Foundation</h3>
+              <p>Replace this area with shipped titles, team projects, studies, or commercial work.</p>
+              <div class="tools">Pipeline · Feedback · Optimization · Documentation</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-inner contact">
+        <div>
+          <p class="section-kicker">04 · Contact</p>
+          <h2 class="section-title">Let's Talk</h2>
+          <p class="bio">상세 포트폴리오, 작업 문의, 협업 제안은 이메일로 연락 주세요.</p>
+        </div>
+        <div class="section-actions">
+          <a class="button primary" href="mailto:your-email@example.com">Email</a>
+          <a class="button" href="#top">Back To Top</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="section-inner">
+      <span>© 2026 YTM DGUR · Environment Artist</span>
+      <span>Portfolio template ready for image replacement</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Artwork preview">
+    <div class="lightbox-top">
+      <div class="lightbox-title">
+        <strong id="lightboxTitle">Project preview</strong>
+        <span id="lightboxMeta">Personal work</span>
+      </div>
+      <div class="lightbox-tools">
+        <span id="lightboxCounter">1 / 1</span>
+        <button class="icon-button" type="button" id="lightboxReset" aria-label="Reset zoom">100%</button>
+        <button class="icon-button" type="button" id="lightboxClose" aria-label="Close preview">×</button>
+      </div>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage">
+      <button class="lightbox-nav prev" type="button" id="lightboxPrev" aria-label="Previous image">‹</button>
+      <img class="lightbox-image" id="lightboxImage" src="" alt="" draggable="false">
+      <button class="lightbox-nav next" type="button" id="lightboxNext" aria-label="Next image">›</button>
+      <div class="zoom-badge" id="zoomBadge">100%</div>
+    </div>
+    <div class="lightbox-thumbs" id="lightboxThumbs" aria-label="Artwork thumbnails"></div>
+  </div>
+
+  <script>
+    // 이미지 교체는 아래 배열의 src, title, tag, note 값만 바꾸면 됩니다.
+    const projects = [
+      {
+        title: "Stone Tile A 001",
+        tag: "Environment · 2025",
+        note: "Realistic material and tile presentation.",
+        src: "images/REALISTIC_ENVIRONMENT(INDIVIDUAL)/‎2025‎01‎27_StoneTile/Tile_A_001.jpg"
+      },
+      {
+        title: "Stone Tile A 002",
+        tag: "Material Study",
+        note: "Surface detail, shape language, and lighting.",
+        src: "images/REALISTIC_ENVIRONMENT(INDIVIDUAL)/‎2025‎01‎27_StoneTile/Tile_A_002.jpg"
+      },
+      {
+        title: "Stone Tile A 003",
+        tag: "Look-dev",
+        note: "Presentation render for portfolio review.",
+        src: "images/REALISTIC_ENVIRONMENT(INDIVIDUAL)/‎2025‎01‎27_StoneTile/Tile_A_003.jpg"
+      },
+      {
+        title: "Stone Tile A 004",
+        tag: "Detail Render",
+        note: "Close visual pass and final polish.",
+        src: "images/REALISTIC_ENVIRONMENT(INDIVIDUAL)/‎2025‎01‎27_StoneTile/Tile_A_004.jpg"
+      },
+      {
+        title: "Tile Process 001",
+        tag: "Process",
+        note: "Breakdown and workflow image.",
+        src: "images/REALISTIC_ENVIRONMENT(INDIVIDUAL)/‎2025‎01‎27_StoneTile/Tile_A_Process_001.jpg"
+      },
+      {
+        title: "Tile Process 002",
+        tag: "Process",
+        note: "Material and production notes.",
+        src: "images/REALISTIC_ENVIRONMENT(INDIVIDUAL)/‎2025‎01‎27_StoneTile/Tile_A_Process_002.jpg"
+      },
+      {
+        title: "Tile Process 003",
+        tag: "Process",
+        note: "Final process overview.",
+        src: "images/REALISTIC_ENVIRONMENT(INDIVIDUAL)/‎2025‎01‎27_StoneTile/Tile_A_Process_003.jpg"
+      }
+    ];
+
+    const projectGrid = document.querySelector("#projectGrid");
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxStage = document.querySelector("#lightboxStage");
+    const lightboxImage = document.querySelector("#lightboxImage");
+    const lightboxTitle = document.querySelector("#lightboxTitle");
+    const lightboxMeta = document.querySelector("#lightboxMeta");
+    const lightboxCounter = document.querySelector("#lightboxCounter");
+    const lightboxThumbs = document.querySelector("#lightboxThumbs");
+    const lightboxClose = document.querySelector("#lightboxClose");
+    const lightboxPrev = document.querySelector("#lightboxPrev");
+    const lightboxNext = document.querySelector("#lightboxNext");
+    const lightboxReset = document.querySelector("#lightboxReset");
+    const zoomBadge = document.querySelector("#zoomBadge");
+    let currentIndex = 0;
+    let zoomLevel = 1;
+    let translateX = 0;
+    let translateY = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let didDrag = false;
+    let wheelLock = false;
+
+    function renderProjects() {
+      projectGrid.innerHTML = projects.map((project, index) => `
+        <article class="project-card" tabindex="0" data-index="${index}" aria-label="${project.title}">
+          <div class="project-image">
+            <img src="${project.src}" alt="${project.title}">
+          </div>
+          <div class="project-meta">
+            <small>${project.tag}</small>
+            <h3>${project.title}</h3>
+            <p>${project.note}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function resetZoom(showBadge = false) {
+      zoomLevel = 1;
+      translateX = 0;
+      translateY = 0;
+      isDragging = false;
+      lightboxImage.classList.remove("zoomed", "dragging");
+      lightboxImage.style.transform = "";
+      lightboxReset.textContent = "100%";
+      if (showBadge) showZoomBadge("100%");
+    }
+
+    function showZoomBadge(label) {
+      zoomBadge.textContent = label;
+      zoomBadge.classList.add("visible");
+      clearTimeout(zoomBadge.hideTimer);
+      zoomBadge.hideTimer = setTimeout(() => {
+        zoomBadge.classList.remove("visible");
+      }, 1100);
+    }
+
+    function applyZoom() {
+      if (zoomLevel === 1) {
+        resetZoom();
+        return;
+      }
+      lightboxImage.classList.add("zoomed");
+      lightboxImage.style.transform = `scale(${zoomLevel}) translate(${translateX / zoomLevel}px, ${translateY / zoomLevel}px)`;
+      lightboxReset.textContent = `${Math.round(zoomLevel * 100)}%`;
+    }
+
+    function renderThumbs() {
+      lightboxThumbs.innerHTML = projects.map((project, index) => `
+        <button class="lightbox-thumb${index === currentIndex ? " active" : ""}" type="button" data-index="${index}" aria-label="${project.title}">
+          <img src="${project.src}" alt="">
+        </button>
+      `).join("");
+      const activeThumb = lightboxThumbs.querySelector(".lightbox-thumb.active");
+      if (activeThumb) {
+        activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    }
+
+    function renderLightbox() {
+      const project = projects[currentIndex];
+      resetZoom();
+      lightboxImage.src = project.src;
+      lightboxImage.alt = project.title;
+      lightboxTitle.textContent = project.title;
+      lightboxMeta.textContent = `${project.tag} · ${project.note}`;
+      lightboxCounter.textContent = `${currentIndex + 1} / ${projects.length}`;
+      renderThumbs();
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      renderLightbox();
+      lightbox.classList.add("open");
+      document.body.classList.add("lightbox-active");
+      lightbox.setAttribute("aria-hidden", "false");
+      lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.classList.remove("lightbox-active");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImage.src = "";
+      resetZoom();
+    }
+
+    function moveLightbox(step) {
+      currentIndex = (currentIndex + step + projects.length) % projects.length;
+      renderLightbox();
+    }
+
+    renderProjects();
+
+    projectGrid.addEventListener("click", (event) => {
+      const card = event.target.closest(".project-card");
+      if (card) openLightbox(Number(card.dataset.index));
+    });
+
+    projectGrid.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const card = event.target.closest(".project-card");
+      if (!card) return;
+      event.preventDefault();
+      openLightbox(Number(card.dataset.index));
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightboxPrev.addEventListener("click", () => moveLightbox(-1));
+    lightboxNext.addEventListener("click", () => moveLightbox(1));
+    lightboxReset.addEventListener("click", () => resetZoom(true));
+
+    lightboxThumbs.addEventListener("click", (event) => {
+      const thumb = event.target.closest(".lightbox-thumb");
+      if (!thumb) return;
+      currentIndex = Number(thumb.dataset.index);
+      renderLightbox();
+    });
+
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+
+    window.addEventListener("keydown", (event) => {
+      if (!lightbox.classList.contains("open")) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") moveLightbox(-1);
+      if (event.key === "ArrowRight") moveLightbox(1);
+    });
+
+    lightboxStage.addEventListener("wheel", (event) => {
+      if (!lightbox.classList.contains("open")) return;
+      event.preventDefault();
+      if (wheelLock) return;
+      wheelLock = true;
+      moveLightbox(event.deltaY > 0 ? 1 : -1);
+      setTimeout(() => {
+        wheelLock = false;
+      }, 260);
+    }, { passive: false });
+
+    lightboxImage.addEventListener("click", () => {
+      if (didDrag) {
+        didDrag = false;
+        return;
+      }
+      if (zoomLevel > 1) {
+        resetZoom(true);
+        return;
+      }
+      zoomLevel = 2;
+      translateX = 0;
+      translateY = 0;
+      applyZoom();
+      showZoomBadge("200%");
+    });
+
+    lightboxImage.addEventListener("mousedown", (event) => {
+      if (zoomLevel === 1) return;
+      event.preventDefault();
+      isDragging = true;
+      didDrag = false;
+      dragStartX = event.clientX - translateX;
+      dragStartY = event.clientY - translateY;
+      lightboxImage.classList.add("dragging");
+    });
+
+    window.addEventListener("mousemove", (event) => {
+      if (!isDragging) return;
+      didDrag = true;
+      translateX = event.clientX - dragStartX;
+      translateY = event.clientY - dragStartY;
+      applyZoom();
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (!isDragging) return;
+      isDragging = false;
+      lightboxImage.classList.remove("dragging");
+    });
+  </script>
+</body>
+</html>
